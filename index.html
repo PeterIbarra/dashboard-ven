@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitor de Contexto Situacional · Venezuela 2026 · PNUD</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:#060c14; font-family:'Space Mono',monospace; height:100vh; display:flex; flex-direction:column; overflow:hidden; }
+
+/* ── HEADER PNUD ── */
+.pnud-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#060c14;
+  border-bottom:2px solid #0468B1;
+  padding:0.6rem 1.5rem;
+  flex-shrink:0;
+}
+.pnud-logo {
+  display:flex;
+  align-items:center;
+  gap:0.8rem;
+}
+.pnud-logo-box {
+  background:#0468B1;
+  color:#fff;
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:0.75rem;
+  letter-spacing:0.12em;
+  padding:0.35rem 0.6rem;
+  line-height:1.2;
+}
+.pnud-logo-text {
+  font-size:0.52rem;
+  color:#4a7090;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  line-height:1.6;
+}
+.pnud-logo-text strong {
+  color:#0A97D9;
+  display:block;
+  font-size:0.6rem;
+}
+.pnud-title {
+  font-family:'Syne',sans-serif;
+  font-size:0.7rem;
+  font-weight:700;
+  color:#0A97D9;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+}
+.pnud-week {
+  font-size:0.55rem;
+  color:#4a7090;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  text-align:right;
+}
+
+/* ── TAB BAR ── */
+.tab-bar {
+  display:flex;
+  align-items:center;
+  background:#060c14;
+  border-bottom:1px solid #0e2540;
+  padding:0.45rem 1.2rem;
+  gap:0.4rem;
+  flex-shrink:0;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+}
+.tab-bar::-webkit-scrollbar { height:0; }
+
+/* Tabs — estilo idéntico al selector de semanas de la Matriz */
+.tab-btn {
+  font-family:'Space Mono',monospace;
+  font-size:0.62rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:0.45rem 1rem;
+  background:transparent;
+  border:1px solid #1a3050;
+  color:#4a7090;
+  cursor:pointer;
+  transition:all 0.2s;
+  white-space:nowrap;
+  line-height:1.2;
+  flex-shrink:0;
+}
+.tab-btn:hover  { border-color:#0A97D9; color:#0A97D9; }
+.tab-btn.active { background:#0A97D9; border-color:#0A97D9; color:#060c14; font-weight:700; }
+
+/* Espaciador que empuja controles a la derecha */
+.tab-spacer { flex:1; min-width:0.5rem; }
+
+/* Controles: select + Google Translate */
+.tab-controls {
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  flex-shrink:0;
+}
+
+/* Select de navegación — siempre visible, compacto */
+.tab-select {
+  font-family:'Space Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  background:#091628;
+  border:1px solid #1a3050;
+  color:#0A97D9;
+  padding:0.4rem 2rem 0.4rem 0.7rem;
+  cursor:pointer;
+  outline:none;
+  appearance:none;
+  -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%230A97D9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 0.55rem center;
+  display:none; /* mostrar solo en móvil */
+}
+.tab-select option { background:#091628; color:#e2e8f0; }
+.tab-select:focus { border-color:#0468B1; }
+
+/* Botones ES / EN */
+.lang-btn {
+  font-family:'Space Mono',monospace;
+  font-size:0.58rem;
+  font-weight:700;
+  letter-spacing:0.15em;
+  padding:0.4rem 0.7rem;
+  background:transparent;
+  border:1px solid #1a3050;
+  color:#4a7090;
+  cursor:pointer;
+  transition:all 0.2s;
+  flex-shrink:0;
+}
+.lang-btn:hover       { border-color:#0A97D9; color:#0A97D9; }
+.lang-btn.active-lang { border-color:#0468B1; color:#0A97D9; background:rgba(4,104,177,0.12); }
+
+@media (max-width:680px) {
+  .tab-btn { display:none; }
+  .tab-select { display:block; }
+}
+
+/* ── LANG BUTTONS ── */
+.lang-btn {
+  font-family:'Space Mono',monospace;
+  font-size:0.58rem;
+  font-weight:700;
+  letter-spacing:0.18em;
+  padding:0.35rem 0.7rem;
+  background:transparent;
+  border:1px solid #1a3050;
+  color:#4a7090;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.lang-btn:hover { border-color:#0A97D9; color:#0A97D9; }
+.lang-btn.active-lang { border-color:#0468B1; color:#0A97D9; background:rgba(4,104,177,0.12); }
+
+/* ── FRAMES ── */
+.frames-container { flex:1; position:relative; overflow:hidden; }
+.frame-panel { position:absolute; inset:0; display:none; }
+.frame-panel.active { display:block; }
+.frame-panel iframe { width:100%; height:100%; border:none; background:#060c14; }
+.frame-loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:#060c14; color:#4a7090; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; transition:opacity 0.4s; }
+.frame-loading.hidden { opacity:0; pointer-events:none; }
+.spinner { width:18px; height:18px; border:2px solid #0e2540; border-top-color:#0468B1; border-radius:50%; animation:spin 0.8s linear infinite; margin-right:0.8rem; flex-shrink:0; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+</style>
+</head>
+<body>
+<!-- HEADER PNUD -->
+<header class="pnud-header">
+  <div class="pnud-logo">
+    <div class="pnud-logo-box">PNUD</div>
+    <div class="pnud-logo-text">
+      Programa de las Naciones Unidas<br>para el Desarrollo
+      <strong>Venezuela</strong>
+    </div>
+  </div>
+  <div class="pnud-title">Monitor de Contexto Situacional · Venezuela 2026</div>
+  <div class="pnud-week">Semana 13–20 feb 2026<br>Análisis de escenarios</div>
+</header>
+
+<!-- TAB BAR -->
+<nav class="tab-bar">
+  <!-- Tabs desktop (píldoras) -->
+  <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+  <button class="tab-btn" data-tab="sitrep">SITREP</button>
+  <button class="tab-btn" data-tab="matriz">Matriz</button>
+  <button class="tab-btn" data-tab="monitor">Monitor</button>
+  <button class="tab-btn" data-tab="conflictividad">Conflictividad</button>
+
+  <!-- Select móvil (se muestra en pantallas pequeñas) -->
+  <select class="tab-select" id="tab-select" onchange="switchTab(this.value)">
+    <option value="dashboard">Dashboard</option>
+    <option value="sitrep">SITREP</option>
+    <option value="matriz">Matriz</option>
+    <option value="monitor">Monitor</option>
+    <option value="conflictividad">Conflictividad</option>
+  </select>
+
+  <div class="tab-spacer"></div>
+
+  <div class="tab-controls">
+    <button class="lang-btn active-lang" id="btn-es" onclick="setLang('es')">ES</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<!-- FRAMES -->
+<div class="frames-container">
+  <div class="frame-panel active" id="panel-dashboard">
+    <div class="frame-loading" id="loading-dashboard"><div class="spinner"></div>Cargando…</div>
+    <iframe id="iframe-dashboard" title="Dashboard"></iframe>
+  </div>
+  <div class="frame-panel" id="panel-sitrep">
+    <div class="frame-loading" id="loading-sitrep"><div class="spinner"></div>Cargando…</div>
+    <iframe id="iframe-sitrep" title="SITREP"></iframe>
+  </div>
+  <div class="frame-panel" id="panel-matriz">
+    <div class="frame-loading" id="loading-matriz"><div class="spinner"></div>Cargando…</div>
+    <iframe id="iframe-matriz" title="Matriz"></iframe>
+  </div>
+  <div class="frame-panel" id="panel-monitor">
+    <div class="frame-loading" id="loading-monitor"><div class="spinner"></div>Cargando…</div>
+    <iframe id="iframe-monitor" title="Monitor"></iframe>
+  </div>
+  <div class="frame-panel" id="panel-conflictividad">
+    <div class="frame-loading" id="loading-conflictividad"><div class="spinner"></div>Cargando…</div>
+    <iframe id="iframe-conflictividad" title="Conflictividad"></iframe>
+  </div>
+</div>
+<script>
+
+// ── Carga de tabs via fetch ─────────────────────────────────────
+const loaded = {};
+
+async function loadTab(tab) {
+  if (loaded[tab]) return;
+  loaded[tab] = true;
+
+  const iframe  = document.getElementById('iframe-' + tab);
+  const loading = document.getElementById('loading-' + tab);
+
+  try {
+    // Cargar el HTML del tab
+    const res  = await fetch('tabs/' + tab + '.html');
+    const html = await res.text();
+
+    // Inyectar semanas.js en el tab antes de renderizarlo
+    // Así el tab tiene acceso a weeks, WEEKS, scenarios
+    const semanas = await fetch('data/semanas.js');
+    const semanasText = await semanas.text();
+
+    const htmlWithData = html.replace(
+      '</head>',
+      '<script>' + semanasText + '<\/script></head>'
+    );
+
+    iframe.addEventListener('load', function() {
+      if (loading) loading.classList.add('hidden');
+    });
+    iframe.srcdoc = htmlWithData;
+
+  } catch(e) {
+    console.error('Error cargando tab:', tab, e);
+    if (loading) loading.classList.add('hidden');
+  }
+}
+
+loadTab('dashboard');
+
+// ── Función central de cambio de tab ───────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  var activeBtn = document.querySelector('.tab-btn[data-tab="' + tab + '"]');
+  if (activeBtn) activeBtn.classList.add('active');
+
+  document.querySelectorAll('.tab-frame').forEach(function(f) { f.classList.remove('active'); });
+  var activeFrame = document.getElementById('frame-' + tab);
+  if (activeFrame) activeFrame.classList.add('active');
+
+  var sel = document.getElementById('tab-select');
+  if (sel) sel.value = tab;
+
+  loadTab(tab);
+}
+
+document.querySelectorAll('.tab-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() { switchTab(btn.dataset.tab); });
+});
+
+</script>
+</body>
+</html>
